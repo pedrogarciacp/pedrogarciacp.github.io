@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MVP — Cupom Digital do Veterinário (Hill’s)</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#192649;--terra:#BE5842;--terra-l:#F4E5DF;--mint:#E1F2F2;--ink:#0B0908;--ink2:#3D3833;--muted:#6E6963;--bg:#F7F6F5;--line:#E3E0DD;--success:#46775F;--plum:#96356E}
+body{margin:0;font-family:"Suisse Intl","Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+.wrap{display:flex;gap:56px;align-items:center;max-width:1180px;width:100%}
+.side{flex:1;min-width:0}
+.kick{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--terra);margin:0 0 10px}
+h1{font-size:40px;line-height:1.08;margin:0 0 8px;color:var(--navy);font-weight:700}
+.sub{color:var(--muted);font-size:15px;margin:0 0 24px;line-height:1.45}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tab{border:1.5px solid var(--navy);background:transparent;color:var(--navy);border-radius:999px;padding:8px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer;transition:background .2s ease,color .2s ease}
+.tab:hover{background:var(--mint)}
+.tab.on{background:var(--navy);color:#fff}
+.tab.done{border-style:dashed}
+.tab:focus-visible,.btn:focus-visible{outline:none;box-shadow:0 0 0 4px var(--mint)}
+.who{display:inline-block;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.w-tutor{background:var(--terra-l);color:var(--terra)}.w-loja{background:var(--mint);color:var(--navy)}.w-hills{background:var(--navy);color:#fff}.w-trava{background:#F4E0EC;color:var(--plum)}
+.cap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;min-height:160px}
+.cap h3{font-size:22px;margin:0 0 8px;color:var(--navy)}
+.cap p{margin:0;font-size:16px;line-height:1.5;color:var(--ink2)}
+.cap .be{margin-top:12px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.cap .be b{color:var(--terra)}
+.cap table{border-collapse:collapse;width:100%;margin-top:10px;font-size:12.5px}
+.cap th{text-align:left;color:var(--muted);border-bottom:2px solid var(--navy);padding:4px 6px;font-weight:600}
+.cap td{border-bottom:1px solid var(--line);padding:5px 6px;color:var(--ink2)}
+.cap td.k{color:var(--muted);width:42%}
+.cap td.n{text-align:right;white-space:nowrap}
+.ctrl{display:flex;gap:10px;margin-top:18px;align-items:center;flex-wrap:wrap}
+.btn{border:none;border-radius:8px;padding:12px 20px;font:600 15px inherit;font-family:inherit;cursor:pointer;transition:background .2s ease}
+.primary{background:var(--navy);color:#fff}.primary:hover{background:#25345E}
+.ghost{background:#F0EEEC;color:var(--navy)}.ghost:hover{background:#E3E0DD}
+.prog{margin-left:auto;font-size:14px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin-top:20px}
+.phone{width:360px;height:720px;flex:none;border-radius:44px;background:#111;padding:12px;box-shadow:0 30px 60px rgba(25,38,73,.25);position:relative}
+.screen{width:100%;height:100%;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;background:#EFE7DD}
+.top{background:#075E54;color:#fff;padding:34px 14px 12px;display:flex;align-items:center;gap:10px;transition:background .3s}
+.top.drive{background:var(--navy)}
+.av{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex:none}
+.top .n{font-weight:700;font-size:15px}.top .s{font-size:12px;opacity:.8}
+.chat{flex:1;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:6px;background:#EFE7DD;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px;scroll-behavior:smooth}
+.chat.drive{background:#F3F4F7;background-image:none}
+.m{max-width:84%;padding:8px 10px 18px;border-radius:10px;font-size:14px;line-height:1.38;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1);animation:pop .22s ease-out;white-space:pre-line}
+.m{min-width:78px}.m .t{position:absolute;right:8px;bottom:3px;font-size:10px;color:#667}
+.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.usr{background:#D9FDD3;align-self:flex-end;border-top-right-radius:2px}
+.qr{background:#fff;border:1px solid #eee;border-radius:8px;padding:8px;margin-bottom:6px;white-space:normal}
+.qr .hd{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.qr .pct{background:var(--terra);color:#fff;border-radius:4px;padding:2px 6px}
+.qr svg{width:100%;display:block}
+.qrcode{font:700 13px ui-monospace,Menlo,monospace;text-align:center;margin-top:4px;letter-spacing:.05em}
+.qr .vet{font-size:11px;color:var(--muted);text-align:center;margin-top:2px}
+.rc{background:#fff;font:10.5px/1.4 ui-monospace,Menlo,monospace;color:#222;padding:8px 10px;border-radius:4px;margin:2px 2px 6px;white-space:normal;transform:rotate(-1.2deg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.rc hr{border:0;border-top:1px dashed #999;margin:4px 0}
+.rc .r{display:block;text-align:right}
+.bts{display:flex;flex-direction:column;gap:4px;align-self:flex-start;width:84%}
+.bts div{background:#fff;color:#0A7CFF;text-align:center;border-radius:10px;padding:8px;font-size:14px;font-weight:600;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.bts div.sel{background:#E7F0FF}
+.sys{align-self:center;background:#FFF6D6;color:#5A4A12;font-size:12px;padding:5px 10px;border-radius:8px;text-align:center;max-width:90%;animation:pop .22s}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#99a;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.card{background:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.12);padding:10px 12px;font-size:12.5px;animation:pop .22s ease-out}
+.card .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;color:var(--navy);font-size:13px;margin-bottom:6px}
+.card .tg{font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--mint);color:var(--navy);white-space:nowrap}
+.card .tg.ok{background:#E3F0E8;color:var(--success)}
+.card .r{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #eee;padding:4px 0}
+.card .r span:first-child{color:var(--muted)}
+.card .r span:last-child{text-align:right;font-weight:600;color:var(--ink2)}
+.card .ph{display:flex;gap:8px;align-items:center}
+.card .ph i{width:34px;height:42px;border-radius:4px;background:repeating-linear-gradient(#fff 0 4px,#ddd 4px 5px);border:1px solid #ccc;flex:none}
+.bar{background:#F0F0F0;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.bar .in{flex:1;background:#fff;border-radius:20px;padding:9px 14px;font-size:13px;color:#99a}
+.bar .mic{width:36px;height:36px;border-radius:50%;background:#00A884;flex:none}
+.bar.hide{display:none}
+.holder{text-align:center;font-size:13px;color:var(--muted);margin-top:10px;font-weight:600}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+@keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.m,.sys,.card{animation:none}.typing i{animation:none}}
+@media (max-width:860px){body{padding:20px}.wrap{flex-direction:column}h1{font-size:32px}.phone{transform:scale(.9)}}
+</style></head><body>
+<div class="wrap">
+<div class="side">
+<p class="kick">Hill’s × Yalo · Jornada do MVP</p>
+<h1>Do consultório ao reembolso, um cupom só</h1>
+<p class="sub">Acompanhe o mesmo cupom do começo ao fim: a tutora recebe pelo QR da veterinária, a loja valida o cupom e o código PT antes do desconto e manda a foto da nota, e a Hill’s recebe a linha no report com a foto, pronta para reembolsar. Na última etapa, as 4 travas do MVP.</p>
+<div class="tabs" id="tabs"></div>
+<span class="who" id="who"></span>
+<div class="cap"><h3 id="ct"></h3><p id="cp"></p><div class="be" id="cb"></div></div>
+<div class="ctrl"><button class="btn primary" id="next">Próximo ▶</button><button class="btn ghost" id="auto">Reproduzir tudo</button><button class="btn ghost" id="reset">Reiniciar</button><span class="prog" id="prog"></span></div>
+<p class="note">Protótipo ilustrativo. Nomes, números, clínicas, lojas e códigos são fictícios. Use → ou espaço para avançar.</p>
+</div>
+<div>
+<div class="phone"><div class="screen">
+<div class="top" id="top"><div class="av" id="av">H</div><div><div class="n" id="cn">Hill’s Pet Nutrition</div><div class="s" id="cs">canal novo da Hill’s</div></div></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="bar" id="bar"><div class="in">Mensagem</div><div class="mic"></div></div>
+</div></div>
+<div class="holder" id="holder"></div>
+</div>
+</div>
+<script>
+{
+/* QR ilustrativo (não escaneável) */
+const QR=(()=>{let s=7,p="";const R=()=>(s=(s*9301+49297)%233280)/233280;const n=29;
+const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#111"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#111"/>`;
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20);if(!f&&R()>.52)p+=`M${x+2},${y+2}h1v1h-1z`}
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><rect width="33" height="33" fill="#fff"/><path d="${p}" fill="#111"/>${fin(2,2)}${fin(24,2)}${fin(2,24)}</svg>`})();
+const HB="<b>Yalo:</b> ";
+const RC=`<div class="rc"><b>LOJA EXEMPLO A LTDA</b><br>CNPJ 12.345.678/0001-90<br>DANFE NFC-e<hr>HILLS FELINO Z/D 1.81KG<span class="r">1 x 278,99</span><span class="r">Desconto -83,70</span>PETISCO GATO 60G<span class="r">1 x 9,99</span><hr><span class="r"><b>TOTAL R$ 205,28</b></span>NFC-e 000298 · 20/01/2027</div>`;
+const CARD=(h,tg,ok,rows)=>`<div class="h"><span>${h}</span><span class="tg ${ok?"ok":""}">${tg}</span></div>`+rows.map(r=>`<div class="r"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
+const LINE=[["Cupom","HIL-7F3A9 · 30%"],["Veterinária","Dra. Ana Lima · Clínica Pata Viva"],["Tutora","Mariana S. · (43) 9••••-1180"],["Loja","Loja Exemplo A · 12.345.678/0001-90"],["Código PT","4102"],["EAN","0052742041021"],["Produto","Prescription Diet z/d Felino 1,81kg"],["Quantidade","1"],["Desconto confirmado","R$ 83,70"],["Desconto lido na nota","R$ 83,70"],["Nota fiscal","NFC-e 000298"],["Data e hora","20/01/2027 15:04"],["Protocolo","HLS-20417"],["Foto","fotos/HLS-20417.jpg"]];
+const TBL=r=>`<table>${r.map(x=>`<tr><td class="k">${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</table>`;
+const S={
+tutor:{label:"1 · Tutor",who:["Tutora · QR da vet","w-tutor"],holder:"Celular da Mariana (tutora do Thor)",contact:["Hill’s Pet Nutrition","canal novo da Hill’s","H"],
+intro:["No consultório","A Dra. Ana Lima prescreve um produto Hill’s para o Thor e mostra o QR dela, que fica no consultório. Mariana escaneia ali mesmo.","O QR da vet é fixo e só identifica o ID dela. Os cupons vêm da lista que a Hill’s enviou: código e desconto."],
+steps:[
+{u:"Quero meu cupom Hill’s · VET-0231",c:["Escaneia o QR da vet","A câmera abre o WhatsApp da Hill’s com a mensagem pronta. Ela só toca em enviar.",HB+"lê o ID VET-0231 e identifica a Dra. Ana Lima (Clínica Pata Viva) no cadastro de vets."]},
+{b:"Oi! Aqui é a Hill’s.\nA *Dra. Ana Lima*, da Clínica Pata Viva, indicou um desconto Hill’s para você usar em uma loja participante.\n\nPara continuar, preciso que você aceite os termos de uso.",btns:["Aceito","Ver termos"],c:["Boas-vindas e termos","O bot mostra quem indicou e pede o aceite dos termos.",HB+"registra o consentimento (LGPD) junto com o telefone."]},
+{u:"Aceito",sel:0},
+{b:"Obrigado! Qual é o seu nome?",c:["Cadastro mínimo","Nome da tutora e do pet. O telefone já vem do WhatsApp.",""]},
+{u:"Mariana"},
+{b:"E qual é o nome do seu pet?"},
+{u:"Thor"},
+{b:"Pronto, Mariana! Este é o cupom do Thor.",qr:["HIL-7F3A9","30% OFF","Indicação: Dra. Ana Lima · válido até 20/02"],c:["Cupom entregue","A Yalo pega um cupom livre da lista da Hill’s e associa à Mariana e à Dra. Ana Lima.",HB+"confere a trava antes: até 5 cupons por telefone na campanha. O cupom conta quando é entregue, usado ou não."]},
+{b:"Como usar:\n1. Vá a uma loja participante Hill’s\n2. Escolha o produto Hill’s\n3. Mostre este QR no caixa (ou diga o código)\n\n*30% de desconto* · válido até 20/02.\n\nQuer ver as lojas participantes perto de você?",btns:["Ver lojas perto de mim","Agora não"]},
+{u:"Ver lojas perto de mim",sel:0},
+{b:"Lojas participantes perto de você:\n• Loja Exemplo A · Centro · 1,2 km\n• Loja Exemplo B · Gleba Palhano · 3,4 km\n\nBoa compra!",c:["Lojas próximas (opcional)","Só funciona se a Hill’s enviar a lista de lojas com endereço e localização.","Próximo: a Mariana vai à Loja Exemplo A com o cupom."]}
+]},
+loja:{label:"2 · Loja",who:["Loja participante","w-loja"],holder:"Celular da Loja Exemplo A",contact:["Hill’s Pet Nutrition","canal novo da Hill’s","H"],
+intro:["Uma vez: cadastro da loja","Antes da campanha, cada loja participante cadastra os celulares que podem validar cupons.","Só telefones cadastrados de uma loja participante conseguem queimar cupons."],
+steps:[
+{sys:"Cadastro (uma vez, antes da campanha)"},
+{u:"Quero cadastrar minha loja",c:["Loja se registra","O atendente fala com o mesmo canal da Hill’s.",""]},
+{b:"Olá! Para cadastrar, informe o código da sua loja participante (está no material enviado pela Hill’s).",c:["Identifica a loja","O código liga o telefone a uma loja do cadastro de participantes.",HB+"confere se o código está na lista de lojas participantes."]},
+{u:"LJ-0457"},
+{b:"Encontrei: *Loja Exemplo A*, Centro, Londrina\nCNPJ 12.345.678/0001-90\n\nEste celular agora pode validar cupons Hill’s nesta loja.",c:["Telefone liberado","A loja pode cadastrar mais de um celular, um por caixa.",HB+"guarda o telefone como autorizado para a Loja Exemplo A."]},
+{sys:"20/01 · Mariana chega ao caixa com o cupom do Thor"},
+{u:"Validar cupom HIL-7F3A9",c:["Escaneia o QR ou digita o código","O atendente escaneia o QR no celular da Mariana com o celular cadastrado. Sem câmera, digita o código.",HB+"reconhece o telefone como da Loja Exemplo A."]},
+{b:"✅ *Cupom válido*\nTutora: Mariana (pet: Thor)\nIndicação: Dra. Ana Lima\n\nAntes de dar o desconto, me diga o *código PT* do produto: os 4 números grandes perto do código de barras.",c:["Validação do cupom","O bot confere: o cupom existe, está associado a uma tutora, está na validade, não foi usado e a loja é participante.",""]},
+{u:"4102",c:["Código PT","O atendente digita os 4 números impressos na embalagem. Também aceita o EAN completo.",HB+"procura o código na planilha de produtos da Hill’s."]},
+{b:"✅ *Hill’s Prescription Diet z/d Felino 1,81kg*\nProduto com desconto de 30%.\n\nMais algum produto Hill’s nesta compra com o cupom?",btns:["Sim","Não"],c:["Produto validado antes do desconto","A loja só aplica o desconto depois que o bot confirma que o produto entra na promoção.",HB+"guarda o PT, o EAN e a descrição oficial do produto. Se a resposta for Sim, pede o próximo código PT."]},
+{u:"Não",sel:1},
+{b:"Pode aplicar *30% de desconto* no z/d Felino 1,81kg e emitir a nota.\nDepois me mande a *foto da nota fiscal* (ou do cupom do caixa).",c:["Desconto liberado","O desconto é aplicado no sistema da loja, como hoje. Ele vale para o item, não para o total da compra.",""]},
+{ph:1,c:["Foto da nota","O atendente só tira a foto da nota. Não digita quantidade nem valor.",HB+"guarda a foto no repositório da Hill’s, como evidência para auditoria."]},
+{b:"Li a nota:\nLoja Exemplo A\nNFC-e 000298 · 20/01/2027\n\n*z/d Felino 1,81kg* (PT 4102)\nNa nota: HILLS FELINO Z/D 1.81KG\n1 un · R$ 278,99 · desconto *R$ 83,70* (30%)\n\nConfere?",btns:["Sim, confirmar","Corrigir","Enviar outra foto"],c:["A Yalo lê e mostra","A Yalo acha na nota a linha do produto validado e lê quantidade, valor e desconto. Os outros itens ficam de fora.","Se a leitura vier errada, a loja corrige. Se a foto não der para ler, a loja preenche quantidade e desconto. Vale o que a loja confirmar."]},
+{u:"Sim, confirmar",sel:0},
+{b:"Uso registrado ✅\nCupom HIL-7F3A9 · 20/01 às 15:04\nProtocolo *HLS-20417*\n\nNão precisa guardar o cupom nem grampear a nota: o registro e a foto já estão com a Hill’s.",c:["Cupom queimado","A loja digitou só o código do cupom e o código PT.",HB+"marca o cupom como usado e manda tudo para o report. Próximo: o que a Hill’s recebe."]}
+]},
+trava:{label:"4 · Travas do MVP",who:["Travas do MVP","w-trava"],holder:"Celulares variados",contact:["Hill’s Pet Nutrition","canal novo da Hill’s","H"],
+intro:["As 4 travas do MVP","No MVP o bot bloqueia sozinho só o essencial: limite de cupons por pessoa, cupom de uso único, só lojas cadastradas e código PT fora da lista.","Todas as tentativas bloqueadas vão para o report, para a Hill’s acompanhar."],
+steps:[
+{sys:"Trava 1 · Limite de 5 cupons por telefone na campanha"},
+{u:"Quero meu cupom Hill’s · VET-0187",c:["Tutor no limite","O tutor já recebeu 5 cupons nesta campanha, de qualquer vet, usados ou não.",""]},
+{b:"Você já recebeu os 5 cupons desta campanha. Obrigado por participar!\n\nSeus cupons ainda não usados continuam valendo:\n• HIL-7F3A9 · até 20/02",c:["Limite atingido","O limite vale para toda a campanha, por telefone. O cupom conta quando é entregue.",HB+"conta os cupons entregues para o telefone antes de entregar um novo."]},
+{sys:"Trava 2 · Cupom de uso único"},
+{u:"Validar cupom HIL-7F3A9",c:["Loja tenta usar o cupom de novo","O cupom já foi confirmado numa venda.",""]},
+{b:"⚠️ Este cupom já foi usado em 20/01 às 15:04 na Loja Exemplo A.\n*Não aplique o desconto.*",c:["Cupom já usado","O cupom é queimado quando a loja confirma a venda, no fim do fluxo. Se a loja validar e desistir no meio, o cupom continua válido.",HB+"registra a tentativa no report."]},
+{sys:"Trava 3 · Só telefones de lojas cadastradas"},
+{u:"Validar cupom HIL-2B8C4",c:["Celular que não é de loja","Alguém tenta validar um cupom de um número que não foi cadastrado.",""]},
+{b:"Este número não está cadastrado em nenhuma loja participante.\nSe você é lojista, envie *Quero cadastrar minha loja* e informe o código da sua loja.",c:["Bloqueado","Só telefones cadastrados com o código de uma loja participante queimam cupons.","O autocadastro continua sendo a porta de entrada da loja."]},
+{sys:"Trava 4 · Código PT fora da lista (cupom já validado)"},
+{u:"4120",c:["Código errado ou produto fora da promoção","A lista da Hill’s tem só os produtos com desconto. Então “não encontrado” cobre o código digitado errado e o produto que não entra.",""]},
+{b:"Não encontrei o código *4120* na lista de produtos do cupom.\nConfira os 4 números grandes perto do código de barras e digite de novo, ou envie o EAN completo.",c:["1ª tentativa","O bot pede para conferir e digitar de novo. Também aceita o EAN completo.",""]},
+{u:"4210"},
+{b:"Este produto não está na lista do cupom Hill’s.\n*Não aplique o desconto.*\n\nO cupom HIL-5E7B1 continua válido para outro produto Hill’s da lista.",btns:["Digitar outro código","Encerrar"],c:["2ª tentativa: sem desconto","Depois de 2 tentativas, o bot orienta a não dar o desconto. O cupom não é queimado.",HB+"registra “PT não encontrado” no report. Ajuda a Hill’s a achar produtos que faltam na lista. Se a loja der o desconto mesmo assim, a venda não entra no reembolso."]},
+{u:"Digitar outro código",sel:0},
+{b:"Qual é o *código PT* do produto?",c:["Segue a venda","A loja pode tentar outro produto Hill’s com o mesmo cupom.","Fim da simulação."]}
+]},
+report:{label:"3 · Report",who:["Hill’s · report e fotos","w-hills"],holder:"O que chega para a Hill’s",contact:["Report de cupons Hill’s","pasta da Hill’s no Google Drive","R"],drive:1,
+intro:["O que a Hill’s recebe","No piloto, a Yalo atualiza o report numa pasta do Drive da Hill’s e guarda as fotos das notas num repositório. Não há integração com sistemas da Hill’s.",""],
+steps:[
+{sys:"20/01 · 15:04 · uso registrado pela Loja Exemplo A"},
+{card:CARD("Cupom HIL-7F3A9","Usado",1,[["Veterinária","Dra. Ana Lima"],["Tutora","Mariana S."],["Loja","Loja Exemplo A"]]),c:["Quem indicou, quem comprou, onde","A linha junta os três lados da jornada: a vet que indicou, a tutora que recebeu e a loja que validou.","Hoje esse vínculo depende do cupom de papel grampeado na nota."]},
+{card:CARD("Produto","Validado pelo PT",1,[["Código PT","4102"],["EAN","0052742041021"],["Descrição","z/d Felino 1,81kg"],["Quantidade","1"]]),c:["O produto certo, pelo EAN","O código PT digitado no caixa vira o EAN e a descrição oficial da lista da Hill’s.","Hoje o produto chega como “Ração Hills”, em texto livre."]},
+{card:CARD("Desconto","Confirmado pela loja",1,[["Confirmado","R$ 83,70"],["Lido na nota","R$ 83,70"],["Nota","NFC-e 000298"],["Alerta","—"]]),c:["O valor a reembolsar","O desconto confirmado pela loja é o que vale. O valor lido na nota fica ao lado, para conferência.","Se os dois forem diferentes, ou se a loja preencheu à mão, a linha ganha um alerta para a auditoria."]},
+{card:`<div class="h"><span>Evidência</span><span class="tg ok">Foto salva</span></div><div class="ph"><i></i><div><b>fotos/HLS-20417.jpg</b><br><span style="color:var(--muted)">Repositório de fotos da Hill’s</span></div></div>`,c:["A foto como evidência","A foto da nota fica no repositório com o nome do protocolo, ligada à linha do report.","Pronta para auditoria, sem papel circulando."]},
+{sys:"Report atualizado na pasta do Drive · mesmo dia"},
+{card:CARD("Linha pronta para reembolso","Pronta",1,[["Cupom","HIL-7F3A9"],["Loja","Exemplo A"],["EAN","0052742041021"],["Desconto","R$ 83,70"],["Foto","HLS-20417.jpg"]]),c:["Linha completa no report","No mesmo dia, a Hill’s tem tudo o que o reembolso e a auditoria precisam.",TBL(LINE)]},
+{sys:"Fim do período · Hill’s confere e reembolsa"},
+{card:CARD("Reembolso · Loja Exemplo A","Janeiro",0,[["Cupons usados","3"],["Desconto confirmado","R$ 266,67"],["Com alerta","2"],["Fotos","3 de 3"]]),c:["A Hill’s reembolsa a loja","Basta filtrar o report por loja e somar o desconto confirmado. As linhas com alerta são conferidas pela foto.",'<table><tr><th>Cupom</th><th>PT · produto</th><th class="n">Confirmado</th><th>Alerta</th></tr><tr><td>HIL-7F3A9</td><td>4102 · z/d Felino 1,81kg</td><td class="n">R$ 83,70</td><td>—</td></tr><tr><td>HIL-4C2D8</td><td>3318 · c/d Canino 2,94kg</td><td class="n">R$ 108,00</td><td>leitura manual</td></tr><tr><td>HIL-5E7B1</td><td>2750 · k/d Felino 1,5kg</td><td class="n">R$ 74,97</td><td>corrigido pela loja</td></tr></table>']}
+]}
+};
+const keys=["tutor","loja","report","trava"];let cur="tutor",i=0,timer=null,busy=false;
+const $=id=>document.getElementById(id),chat=$("chat");
+function now(){const d=new Date(2027,0,20,14,50+Math.min(i,9));return d.toTimeString().slice(0,5)}
+function tabs(){$("tabs").innerHTML=keys.map((k,x)=>`<button class="tab ${k==cur?'on':''}" data-k="${k}">${S[k].label}</button>`+(x<keys.length-1?'<span aria-hidden="true" style="align-self:center;color:var(--muted)">→</span>':"")).join("");
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>load(b.dataset.k))}
+function fmt(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\*(.+?)\*/g,"<b>$1</b>")}
+function cap(c){if(!c)return;$("ct").textContent=c[0];$("cp").textContent=c[1];$("cb").innerHTML=c[2]||"";$("cb").style.display=c[2]?"block":"none"}
+function load(k){stop();cur=k;i=0;const s=S[k];chat.innerHTML="";tabs();
+$("who").textContent=s.who[0];$("who").className="who "+s.who[1];$("holder").textContent=s.holder;
+$("cn").textContent=s.contact[0];$("cs").textContent=s.contact[1];$("av").textContent=s.contact[2];
+$("top").classList.toggle("drive",!!s.drive);chat.classList.toggle("drive",!!s.drive);$("bar").classList.toggle("hide",!!s.drive);
+cap(s.intro);prog()}
+function prog(){const n=S[cur].steps.length;$("prog").textContent=i+" / "+n;const last=keys.indexOf(cur)==keys.length-1;$("next").textContent=i>=n?(last?"Fim":"Próxima etapa ▶"):"Próximo ▶"}
+function add(el){chat.appendChild(el);chat.scrollTop=chat.scrollHeight}
+function step(){if(busy)return;const st=S[cur].steps;
+if(i>=st.length){const ix=keys.indexOf(cur);if(ix<keys.length-1){load(keys[ix+1])}else stop();return}
+const s=st[i];i++;prog();if(s.c)cap(s.c);
+if(s.sel!==undefined){const g=[...chat.querySelectorAll(".bts")].pop();if(g)g.children[s.sel].classList.add("sel")}
+if(s.sys){const d=document.createElement("div");d.className="sys";d.textContent=s.sys;add(d);return}
+if(s.card){const d=document.createElement("div");d.className="card";d.innerHTML=s.card;add(d);return}
+if(s.u||s.ph){const d=document.createElement("div");d.className="m usr";d.innerHTML=(s.ph?RC:"")+(s.u?fmt(s.u):"")+`<span class="t">${now()} ✓✓</span>`;add(d);return}
+busy=true;const ty=document.createElement("div");ty.className="typing";ty.innerHTML="<i></i><i></i><i></i>";add(ty);
+setTimeout(()=>{ty.remove();const d=document.createElement("div");d.className="m bot";
+const qr=s.qr?`<div class="qr"><div class="hd"><span>Cupom Hill’s</span><span class="pct">${s.qr[1]}</span></div>${QR}<div class="qrcode">${s.qr[0]}</div><div class="vet">${s.qr[2]}</div></div>`:"";
+d.innerHTML=qr+fmt(s.b)+`<span class="t">${now()}</span>`;add(d);
+if(s.btns){const g=document.createElement("div");g.className="bts";g.innerHTML=s.btns.map(x=>`<div>${x}</div>`).join("");add(g)}busy=false},650)}
+function stop(){clearInterval(timer);timer=null;$("auto").textContent="Reproduzir tudo"}
+$("next").onclick=()=>{stop();step()};
+$("reset").onclick=()=>load("tutor");
+$("auto").onclick=()=>{if(timer){stop();return}$("auto").textContent="Pausar";step();timer=setInterval(()=>{if(cur==keys[keys.length-1]&&i>=S[cur].steps.length){stop();return}step()},1700)};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();stop();step()}});
+load("tutor");
+}
+</script>
+</body></html>
